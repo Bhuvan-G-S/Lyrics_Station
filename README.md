@@ -1,7 +1,37 @@
-# MatrixOS: Async Background-Caching Proxy Server
+# Lyrics_Station Setup
+**Setup Instructions:**
 
-This proxy server acts as a high-speed middleman between your ESP32 matrix and the LRCLIB lyrics database. It uses a "Fire & Forget" asynchronous caching method: if a song isn't in the local cache, it instantly rejects the ESP32 to prevent the clock from freezing, and quietly downloads the lyrics in the background for the next loop.
+**Step 1: Colllect all component Listed:**
 
+Waveshare RGB LED matrix display-https://www.waveshare.com/rgb-matrix-p4-64x32.htm
+
+ESP32N16R8 or similar 
+
+Dupont connectors or your prefered wires for connectig components 
+
+(NOTE: T_he waveshare Display might come with its own connector check product discription and plan accordingly)
+
+**_OPTIONAL but recomended components:_**
+
+Light Sensor
+
+Temperature+Humidity Sensor
+
+touch sensor 
+
+Buzzer
+
+
+
+
+
+
+
+
+
+# MatrixOS: Async Background-Caching Proxy Server(OPTIONAL)
+
+This proxy server acts as a high-speed middleman between your ESP32 matrix and the LRCLIB lyrics database. It uses a "Fire & Forget" asynchronous caching method: if a song isn't in the local cache, it instantly rejects the ESP32 to prevent the clock from freezing, and quietly downloads the lyrics in the background for the next loop.So when you repeat a song the esp32 doesnt have to fetch the lyrics all the way from lyricslb instead it can fetch this local cache.This prevents long waiting times and gives faster loading time.
 It also features a hardcoded 5GB storage limit to prevent server bloat.
 
 **Setup Instructions**
@@ -102,4 +132,5 @@ app.listen(PORT, '0.0.0.0', () => {
 sudo docker compose restart
 ```
 **Step 4: Enter your servers IP address in the main C code.**
+
 ( make sure the server has a static IP address )
